@@ -1,6 +1,7 @@
 # Markups and the Uniqueness of Equilibrium in Production Networks
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25306343 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25306344
 
 ## What this is
 
