@@ -1,0 +1,36 @@
+(a) Theorem 3, sharpness: two-block mirror, unit slope against theta_U - kappa(chi)(theta_D - theta_U)
+  thetaD=5 thetaU=1 chi=9: slope 2.64027051454e-27, formula 0.0
+  thetaD=3.5 thetaU=1 chi=36: slope -0.275510204082, formula -0.275510204082
+  thetaD=3 thetaU=0.5 chi=20: slope -0.506513710388, formula -0.506513710388
+  thetaD=2 thetaU=1.5 chi=4: slope 1.44444444444, formula 1.44444444444
+  thetaD=1.2 thetaU=0.3333 chi=100: slope -0.246831955923, formula -0.246831955923
+  thetaD=3, thetaU=1/2, chi=20, equal supplies: equilibrium wages r = ['0.05715733461', '1.0', '17.4955674']
+  largest gross markup in this network: 1.2
+(b) Theorem 2: spine construction for prescribed elasticity sequences, links of gross markup 6/5
+  thetas=['0.25', '1.25', '0.25'], Gamma=2.0, delta=0.1, 45 links per bypass, tau=0.0002734
+    unit slope -1.319108981, bound of the proof -1.131257126
+    equal supplies: equilibrium wages r = ['7.000094e-10', '1.0', '1.4285522e+9']
+    log R at r=e^-40: 4.7312, at r=e^40: -4.7312
+    largest gross markup in the network: 1.2
+  thetas=['1.5', '0.9', '1.5', '0.9'], Gamma=1.8, delta=0.05, 70 links per bypass, tau=2.866e-6
+    unit slope -0.678280162, bound of the proof -0.5549044908
+    equal supplies: equilibrium wages r = ['0.00051049637', '1.0', '1958.8778']
+    log R at r=e^-40: 28.666, at r=e^40: -28.666
+    largest gross markup in the network: 1.2
+(c) Proposition 2: a third factor N bought through a one-input good (mirror of (a), thetaD=3)
+  r=0.05715733461: K/L demand unchanged by w_N; N/L demand strictly decreasing in w_N; equal supplies give w_N=0.3480113069
+  r=1.0: K/L demand unchanged by w_N; N/L demand strictly decreasing in w_N; equal supplies give w_N=1.647548972
+  r=17.4955674: K/L demand unchanged by w_N; N/L demand strictly decreasing in w_N; equal supplies give w_N=6.088655276
+(d) exact examples (sympy)
+  marked, Section 6: numerator of R(r)-1 = -(r - 1)*(r**2 - 3*r + 1); positive roots [1, 3/2 - sqrt(5)/2, sqrt(5)/2 + 3/2]
+  boundary case: numerator of R(r)-1 = -(r - 1)**3; positive roots [1]
+  numerator of dR/dr: -4*r**4 + 13*r**2 - 4
+    turning wage r = sqrt(13/8 - sqrt(105)/8) = 0.5866269294, supply ratio R = 0.9325613090
+    turning wage r = sqrt(sqrt(105)/8 + 13/8) = 1.704660918, supply ratio R = 1.072315558
+  unmarked counterpart R(r) = (9+r^2)/(r(1+9r^2)); numerator of dR/dr: -9*r**4 - 242*r**2 - 9 (negative for r>0)
+  network R(0.333) = 1.05405405405405 (formula 1.05405405405405); unmarked 13.6666666666667 (formula 13.6666666666667)
+  network R(2.0) = 1.0625 (formula 1.0625); unmarked 0.175675675675676 (formula 0.175675675675676)
+  network R(5.0) = 0.696551724137931 (formula 0.696551724137931); unmarked 0.0300884955752212 (formula 0.0300884955752212)
+  factor payments per final dollar at unit wages: K 0.0625, L 0.0625
+  largest chi with theta_U >= kappa(chi)(theta_D-theta_U) at theta_D/theta_U = 7/2: 19.727086; 1.2^16 = 18.488426, 1.2^17 = 22.186111
+  kappa((5/4)^6) = 0.104168416338 = (61/189)^2 = 0.104168416338; 1 + 1/kappa = 10.599839

@@ -1,0 +1,897 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={Markups and the uniqueness of equilibrium in production networks}}
+
+\title{Markups and the uniqueness of equilibrium\\ in production networks}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent In a production network with constant-elasticity (CES) technologies and no distortions, the
+competitive equilibrium is efficient. Markups break this link: input prices follow cost shares, while
+factor incomes follow the payments that remain after every markup along the supply chain. We ask when the
+equilibrium stays unique. Order the network in blocks of common elasticity, from final demand upstream, and
+let $\Gamma$ be the total variation of the elasticities across blocks. If $\Gamma$ is below the
+elasticity $\theta_L$ of the most upstream block, the equilibrium is unique for every factor supply, every
+markup and every network in the class, with cycles and any number of factors; at $\Gamma=\theta_L$ there is
+at most one. The condition is sharp: if $\Gamma>\theta_L$, some network with these elasticities has three
+equilibria, even when every individual markup is arbitrarily close to one; the multiplicity comes from
+cumulative markups along long chains. When cumulative markups along complete supply paths differ by at most
+a factor $\chi$, every two-block network with two factors has a unique equilibrium when
+$\theta_U>\kappa(\chi)(\theta_D-\theta_U)$, with $\kappa(\chi)=((\sqrt\chi-1)/(\sqrt\chi+1))^2$, and some
+has three when the inequality is reversed. Equal cumulative markups on all supply paths never cause
+multiplicity; equal markups at every producer can, when supply chains differ in length.
+\end{abstract}
+
+\noindent\textbf{Keywords:} production networks; markups; uniqueness of equilibrium; multiple equilibria;
+CES; elasticity of substitution.
+
+\noindent\textbf{JEL codes:} C62, D24, D43, D57, E23.
+
+\section{Introduction}\label{sec:intro}
+
+Production network models are used to compute how shocks, taxes and markups propagate through input--output
+linkages. Most of these computations assume, explicitly or not, that the equilibrium is unique, so that a
+counterfactual has one answer. Without distortions the assumption is usually harmless: an economy with a
+representative household, constant returns and competitive pricing has an efficient equilibrium, which solves
+a concave planning problem. Markups remove this argument. This paper asks when the equilibrium of a
+production network with CES technologies and markups is unique, and how multiplicity can arise when it is
+not.
+
+The mechanism is a difference between two walks through the network. A producer's price responds to a change
+in wages through its cost shares: the response is the average wage change at the factors reached by
+following cost shares upstream. Factor incomes, in contrast, follow the money that is actually paid. Each
+producer passes on only the fraction $1/\mu_i$ of its revenue to its suppliers and keeps the rest as profit,
+which goes to the household. A dollar of final spending therefore reaches a factor along a given supply path
+only after every markup on that path has been deducted. Long supply paths with many markups pay little
+to factors even when their cost shares are large. Prices are governed by the ordinary walk; factor demands
+by the paid walk. When the two differ, a rise in a wage can raise the relative demand for that factor.
+
+We obtain three results. Order the goods in blocks $1,\dots,L$, from final demand (block~1, which contains
+the household) upstream; all producers in block $l$ have the same elasticity of substitution $\theta_l$, and
+a producer buys only from its own block or from blocks further upstream. Cycles inside a block, branching
+and depth are unrestricted. Let $\Gamma=\sum_{l<L}|\theta_{l+1}-\theta_l|$.
+
+\begin{itemize}
+\item Theorem~\ref{thm:suff}: if $\Gamma<\theta_L$, every network in the class has exactly one
+  equilibrium for every vector of factor supplies, whatever the markups and the number of factors, and
+  relative factor demand falls with relative wages at a rate of at least $\theta_L-\Gamma$. If
+  $\Gamma=\theta_L$, there is at most one equilibrium, and exactly one when the network is acyclic and there
+  are two factors.
+\item Theorem~\ref{thm:sharp}: if $\Gamma>\theta_L$, there is an acyclic network with these block
+  elasticities, with every gross markup below any prescribed bound $\bar\mu>1$, that has three equilibria
+  at equal factor supplies. For two blocks, the condition is $\theta_D\le2\theta_U$.
+\item Theorem~\ref{thm:leak}: if the products of reciprocal markups along complete supply paths lie in an
+  interval whose endpoints differ by a factor $\chi$, the two-block threshold for two factors improves: every
+  such network has exactly one equilibrium when $\theta_U>\kappa(\chi)(\theta_D-\theta_U)$, with
+  $\kappa(\chi)=((\sqrt\chi-1)/(\sqrt\chi+1))^2<1$ (at equality, when the network is acyclic), and some such
+  network has three equilibria when $\theta_U<\kappa(\chi)(\theta_D-\theta_U)$.
+\end{itemize}
+
+Two consequences are worth stating at once. First, the common level of cumulative markups does not matter
+for uniqueness; their dispersion across supply paths does. If every complete path carries the same
+cumulative markup ($\chi=1$), the equilibrium with two factors is unique for every elasticity pattern in the
+ordered class (Proposition~\ref{prop:equal}). Equal markups at every producer are not enough: supply paths
+of different lengths then carry different cumulative markups, and the multiplicity of
+Theorem~\ref{thm:leak} can be produced with one common markup (Remark~\ref{rem:common}). Second, the multiplicity in Theorem~\ref{thm:sharp} does not need large individual markups; it needs many
+of them in sequence on some paths and not on others. A restriction on the length of marked chains, such as
+at most six marked producers on any path with gross markups of at most $5/4$, gives $\kappa\le(61/189)^2$
+and uniqueness for every two-block network with $\theta_D/\theta_U<1+(189/61)^2\approx10.6$ (and at equality when the network is acyclic).
+
+The proofs rest on an exact identity (Proposition~\ref{prop:identity}). Differentiating the paid walk and
+telescoping the score of each path across the block interfaces, the response of relative factor demand to
+relative wages equals $\theta_L$ minus a sum over interfaces of the elasticity jumps
+$\theta_{l+1}-\theta_l$ times a contrast that compares the ordinary cost exposure at the interface for money
+paid to one factor with that for money paid to the other. Each contrast lies between $-1$ and $1$, which
+gives Theorem~\ref{thm:suff}; the constructions show that the bounds can be approached. When cumulative
+markups are bounded in dispersion, the contrast at an interface cannot fall below $-\kappa(\chi)$; the bound
+is a two-point moment problem, solved exactly in Lemma~\ref{lem:moment}.
+
+Section~\ref{sec:model} sets out the model, Section~\ref{sec:identity} derives the identity,
+Sections~\ref{sec:order} and~\ref{sec:leak} prove the three theorems, Section~\ref{sec:example} gives a
+worked example with explicit equilibria, and Section~\ref{sec:lit} discusses related work. The limits of the
+results are collected in Section~\ref{sec:limits}.
+
+\section{Model and equilibrium}\label{sec:model}
+
+There is a finite set $N$ of goods and a set $F$ of $n\ge2$ factors with fixed supplies $\bar F_f>0$ and
+wages $w_f>0$. Good $i$ is produced under constant returns with the CES unit cost
+\[
+c_i(q)=\frac1{A_i}\Big(\sum_{j}\omega_{ij}\,q_j^{1-\theta_i}\Big)^{1/(1-\theta_i)},
+\]
+where $j$ runs over goods and factors, $q_j$ is the price of input $j$ ($p_j$ for a good, $w_j$ for a
+factor), $\omega_{ij}\ge0$ with $\sum_j\omega_{ij}=1$, $A_i>0$ is productivity and $\theta_i>0$ is the
+elasticity of substitution; for $\theta_i=1$ the cost is the Cobb--Douglas limit
+$A_i^{-1}\prod_jq_j^{\omega_{ij}}$. Input $j$ is \emph{active} for $i$ if $\omega_{ij}>0$. Producer $i$ sets
+the price $p_i=\mu_ic_i(q)$ with a fixed gross markup $\mu_i\ge1$; write $d_i=1/\mu_i$. The household has CES
+preferences over goods with elasticity $\theta_0>0$ and weights $\omega_{0j}$; it receives all factor income
+and all profits and spends its income $E$. We call the household node $0$.
+
+At given prices, the cost share of input $j$ in the costs of $i$ is
+\[
+s_{ij}=\frac{\omega_{ij}q_j^{1-\theta_i}}{\sum_k\omega_{ik}q_k^{1-\theta_i}},
+\]
+and $s_{0j}$ is the household's expenditure share. Let $G$ be the matrix of cost shares among goods
+($G_{ij}=s_{ij}$ for $i,j\in N$).
+
+\begin{assumption}\label{ass:basic}
+(i) From every good there is a chain of active inputs that ends at a factor, and from the household there
+is such a chain to every factor. (ii) There is one wage vector $w^0$ at which the equations
+$p_i=\mu_ic_i(p,w^0)$, $i\in N$, have a positive solution.
+\end{assumption}
+
+Part (ii) holds, for instance, when productivities are set equal to markups, $A_i=\mu_i$: then all prices
+equal one at unit wages. We use this normalization in all constructions.
+
+\begin{lemma}[Prices]\label{lem:prices}
+Under Assumption~\ref{ass:basic}, for every $w\gg0$ the price equations have exactly one positive solution
+$p(w)$. It is homogeneous of degree one and real analytic in $\log w$. The spectral radius of $G$ at $p(w)$
+is below one. Along a log-wage direction $e\in\R^F$,
+\[
+X_i:=\frac{d\log p_i}{dt}\Big|_{\log w+te}=\sum_{f}x_{if}\,e_f ,
+\]
+where $x_{if}$ is the probability that the Markov chain on goods and factors with transition probabilities
+$s_{ij}$, started at $i$, is absorbed at factor $f$.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:proofs}. We call this Markov chain the \emph{ordinary walk} and $X_i$ the
+\emph{ordinary exposure} of $i$ to the wage change $e$; for a factor, $X_f=e_f$. For the household, let
+$X_0=\sum_js_{0j}X_j$, the response of its price index.
+
+\paragraph{Payments.} Measure all flows per dollar of final spending. Let $y_i$ be the revenue of good $i$.
+A producer spends the fraction $d_i$ of its revenue on inputs, in proportion to its cost shares, and keeps
+$1-d_i$ as profit. Hence $y_i=s_{0i}+\sum_ky_kd_ks_{ki}$, and the money paid to factor $f$ is
+\[
+\Lambda_f=s_{0f}+\sum_ky_kd_ks_{kf}.
+\]
+Write a supply path as $\pi=(0,i_1,\dots,i_T=f)$, a sequence of active links from the household to a factor.
+Its ordinary probability is $P(\pi)=s_{0i_1}s_{i_1i_2}\cdots s_{i_{T-1}f}$ and its \emph{retention} is
+$D(\pi)=d_{i_1}\cdots d_{i_{T-1}}$, the product of the reciprocal markups of the goods on the path. Expanding
+the revenue equation,
+\[
+\Lambda_f=\sum_{\pi\text{ ends at }f}P(\pi)D(\pi),\qquad
+\sum_f\Lambda_f+\sum_i(1-d_i)y_i=1 ,
+\]
+where the second identity says that every final dollar ends either with a factor or as profit (the
+series converge because the spectral radius of $G$ is below one). Let $Q_f(\pi)=P(\pi)D(\pi)/\Lambda_f$ be
+the \emph{paid law} of paths that end at $f$. Without markups, $D\equiv1$ and $\Lambda_f$ is the ordinary
+absorption probability $x_{0f}$; with markups the paid walk is the ordinary walk killed at each producer
+with probability $1-d_i$.
+
+\begin{definition}
+An \emph{equilibrium} for supplies $\bar F$ is a wage vector $w$ with prices $p(w)$, final spending $E>0$
+and the implied demands such that producers minimize costs and charge $\mu_i$ times unit cost, the household
+maximizes utility given $E$, profits are rebated to the household, and all goods and factor markets clear.
+\end{definition}
+
+\begin{lemma}[Equilibrium]\label{lem:eq}
+Let $\Phi_f(w)=\log\Lambda_f(w)-\log w_f$. A wage vector $w$ is an equilibrium for $\bar F$ if and only if
+$\Phi(w)-\log\bar F$ is a multiple of the vector $\mathbf 1=(1,\dots,1)$. Equilibrium wages are determined
+up to a common scale, and $\Phi(w+c\mathbf1)=\Phi(w)-c\mathbf 1$ in logs.
+\end{lemma}
+
+\begin{proof}
+At wages $w$ and spending $E$, the goods markets clear by construction of input demands from revenues,
+and the physical demand for factor $f$ is $E\Lambda_f(w)/w_f$. Factor markets clear if and only if
+$E\Lambda_f(w)/w_f=\bar F_f$ for all $f$, that is, if $\Phi(w)-\log\bar F=(-\log E)\mathbf 1$. The household
+budget then holds: income is $\sum_fw_f\bar F_f+\sum_i(1-d_i)y_iE=E\sum_f\Lambda_f+E(1-\sum_f\Lambda_f)=E$.
+Prices are homogeneous of degree one in $w$, so cost shares and $\Lambda$ are homogeneous of degree zero,
+which gives the last statement.
+\end{proof}
+
+With two factors, capital $K$ and labor $L$, set $w_L=1$ and $w_K=r$, and let
+\[
+R(r)=\frac{\Lambda_K(r)}{r\,\Lambda_L(r)}
+\]
+be the relative physical demand for capital. The equilibria for supplies $\bar F$ are the solutions of
+$R(r)=\bar F_K/\bar F_L$. Every supply ratio has exactly one equilibrium if and only if $R$ maps $(0,\infty)$
+one to one onto itself, that is, $R$ is strictly monotone and tends to $0$ at one end and to $+\infty$ at the
+other; in all the uniqueness results below $R$ is strictly decreasing.
+
+\section{The response of factor demand to wages}\label{sec:identity}
+
+\begin{lemma}\label{lem:deriv}
+Along a log-wage direction $e$,
+\[
+\frac{d}{dt}\Phi_f=\E_{Q_f}\big[S(\pi)\big]-e_f,\qquad
+S(\pi)=\sum_{t=0}^{T-1}(1-\theta_{i_t})\big(X_{i_{t+1}}-X_{i_t}\big),
+\]
+with $i_0=0$ the household.
+\end{lemma}
+
+\begin{proof}
+Markups and productivities are fixed, so $d\log p_i=d\log c_i$, and the CES share satisfies
+$d\log s_{ij}=(1-\theta_i)(X_j-X_i)$; for the household, $d\log s_{0j}=(1-\theta_0)(X_j-X_0)$. Hence
+$d\log[P(\pi)D(\pi)]=S(\pi)$. Since $|X_i|\le\max_f|e_f|$, the derivative of the term of a path with $T$
+links is at most $2T\max_i|1-\theta_i|\max_f|e_f|$ times $P(\pi)$, and $\sum_\pi TP(\pi)$, the expected
+number of steps of the ordinary walk, is finite because the spectral radius of $G$ is below one. So the sum
+can be differentiated term by term, which gives $d\log\Lambda_f=\E_{Q_f}[S]$, and $d\log w_f=e_f$.
+\end{proof}
+
+\paragraph{Ordered networks.} The network is \emph{ordered} with $L$ blocks if the goods are partitioned
+into blocks $B_1,\dots,B_L$ such that every good in $B_l$ has elasticity $\theta_l$, the household is in
+block 1 with $\theta_0=\theta_1$, and a buyer in block $l$ has active goods inputs only in blocks $l,\dots,L$
+(factor inputs are allowed in every block). A block may be empty except for the household; cycles within a
+block are allowed. Put
+\[
+\Delta_l=\theta_{l+1}-\theta_l\quad(l=1,\dots,L-1),\qquad \Gamma=\sum_{l<L}|\Delta_l| .
+\]
+Along a path $\pi$ ending at $f$, the blocks of the goods visited do not decrease. For $l=1,\dots,L-1$ let
+$a_l(\pi)$ be the first element of $\pi$ that is not in $B_1\cup\dots\cup B_l$; it is a good in a later
+block or the terminal factor $f$. Define the $F\times F$ matrices
+\[
+C_l(f,g)=\E_{Q_f}\big[x_{a_l(\pi),g}\big],\qquad x_{f,g}=\mathbf 1\{f=g\}\text{ for a factor }f .
+\]
+$C_l(f,\cdot)$ is the average, over money paid to $f$, of the ordinary absorption probabilities at the point
+where the path leaves block $l$. With two factors and $e=(1,0)$ (a rise in the capital wage) write
+$X=x_{\cdot K}$ and
+\[
+c_l=\E_{Q_K}\big[X_{a_l(\pi)}\big]-\E_{Q_L}\big[X_{a_l(\pi)}\big]
+\]
+for the \emph{interface contrast}: the ordinary capital exposure at interface $l$ of money paid to capital
+minus that of money paid to labor.
+
+\begin{remark}[Nested CES]\label{rem:nested}
+A producer with a nested CES technology can be written as a tree of cost nodes: the outer nest is the node
+that carries the markup, and each inner nest is a node with markup one and productivity one whose output
+is used only by its parent. Such a producer fits the ordered class when its inner nests can be placed in its
+own block or in blocks further upstream, with the elasticity of each nest equal to that of its block, and
+when every good it buys is again in a block at or upstream of the nest that buys it. The common
+specification in which every industry has the same nests (for instance an outer nest between value added
+and intermediates and an inner nest among intermediates) and buys from every other industry is not ordered
+unless the elasticities of the nests coincide, because the inner nest of one industry buys the output of the
+outer nest of another. Theorem~\ref{thm:suff} does not apply to such models.
+\end{remark}
+
+\begin{proposition}[Slope identity]\label{prop:identity}
+In an ordered network, for every $w$ and direction $e$,
+\[
+-\frac{d\Phi}{dt}=\theta_L\,e-\sum_{l<L}\Delta_l\,C_l\,e+\gamma\,\mathbf 1,\qquad\gamma=(1-\theta_1)X_0 .
+\]
+Each $C_l$ is row stochastic with a strictly positive diagonal. With two factors,
+\[
+-\frac{d\log R}{d\log r}=\theta_L-\sum_{l<L}\Delta_l\,c_l(r),\qquad -1\le c_l(r)\le1 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\pi=(i_0,\dots,i_T)$ end at $f$, and set $a_0=0$ and $a_L=f$. The steps of $\pi$ whose source lies in
+block $l$ form a consecutive stretch that starts at $a_{l-1}$ (if $a_{l-1}\in B_l$) and ends at $a_l$;
+on it the factor $1-\theta_l$ is constant, so these steps contribute $(1-\theta_l)(X_{a_l}-X_{a_{l-1}})$. If
+the path has no element in $B_l$, then $a_l=a_{l-1}$ and the contribution is zero as well. Summing over $l$,
+\[
+S(\pi)=(1-\theta_L)e_f-(1-\theta_1)X_0+\sum_{l<L}\big[(1-\theta_l)-(1-\theta_{l+1})\big]X_{a_l}
+=(1-\theta_L)e_f-(1-\theta_1)X_0+\sum_{l<L}\Delta_lX_{a_l}.
+\]
+Take the expectation under $Q_f$ and use $X_a=\sum_gx_{ag}e_g$ and Lemma~\ref{lem:deriv}. Rows of $C_l$ sum
+to one because the ordinary walk is absorbed at some factor with probability one. If $Q_f(\pi)>0$, the part
+of $\pi$ from $a_l(\pi)$ to $f$ has positive ordinary probability, so $x_{a_l(\pi),f}>0$; and $\Lambda_f>0$
+by Assumption~\ref{ass:basic}(i). Hence $C_l(f,f)>0$. With two factors, $R=\exp(\Phi_K-\Phi_L)$ and $e=(1,0)$
+give the second display, and $c_l$ is a difference of two averages of numbers in $[0,1]$.
+\end{proof}
+
+The identity separates the two walks. The ordinary walk enters through the exposures $X_{a_l}$, the paid walk
+through the averaging laws $Q_f$. Without markups the two walks coincide.
+
+\section{Ordered elasticities: a sharp condition}\label{sec:order}
+
+For $u\in\R^F$ let $\osc(u)=\max_fu_f-\min_fu_f$, a norm on $\R^F$ modulo constant vectors.
+
+\begin{theorem}\label{thm:suff}
+Let the network be ordered and satisfy Assumption~\ref{ass:basic}.
+\begin{enumerate}
+\item[(a)] If $\Gamma<\theta_L$, then for all log-wage vectors $u,v$,
+\[
+\osc\big(\Phi(u)-\Phi(v)\big)\ \ge\ (\theta_L-\Gamma)\,\osc(u-v),
+\]
+and for every supply vector $\bar F\gg0$ there is exactly one equilibrium (up to the scale of wages). With
+two factors, $-d\log R/d\log r\ge\theta_L-\Gamma$ at every $r$.
+\item[(b)] If $\Gamma=\theta_L$, every supply vector has at most one equilibrium. If in addition the network
+is acyclic and there are two factors, every supply vector has exactly one equilibrium.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $e=u-v$ and $z_t=v+te$. By Proposition~\ref{prop:identity},
+\[
+\Phi(u)-\Phi(v)=-\Big(\theta_Le-\sum_{l<L}\Delta_l\bar C_le\Big)-\bar\gamma\mathbf 1,\qquad
+\bar C_l=\int_0^1C_l(z_t)\,dt ,
+\]
+for a scalar $\bar\gamma$. Each $\bar C_l$ is row stochastic, so $\osc(\bar C_le)\le\osc(e)$, and the triangle
+inequality gives $\osc(\Phi(u)-\Phi(v))\ge\theta_L\osc(e)-\sum_l|\Delta_l|\osc(e)$. For existence, let $V$ be
+$\R^F$ modulo constant vectors, normed by $\osc$. By Lemma~\ref{lem:eq}, $\Phi$ induces a continuous map
+$\tilde\Phi:V\to V$, and by the inequality just proved
+$\osc(\tilde\Phi(u)-\tilde\Phi(v))\ge m\,\osc(u-v)$ with $m=\theta_L-\Gamma>0$. So $\tilde\Phi$ is
+injective. Its image is closed: if $\tilde\Phi(u_k)$ converges, then $(u_k)$ is a Cauchy sequence, converging
+to some $u$, and $\tilde\Phi(u)$ is the limit. Its image is open by Brouwer's invariance of domain, since $V$
+is a real vector space of dimension $n-1$. As $V$ is connected, $\tilde\Phi$ is onto, so the equation
+$\tilde\Phi(u)=\log\bar F$ of Lemma~\ref{lem:eq} has exactly one solution.
+
+(b) Let $u,v$ differ by a nonconstant $e$, and pick $f$ with $e_f=\max e$ and $g$ with $e_g=\min e$. Then
+\[
+\big[\Phi(v)-\Phi(u)\big]_f-\big[\Phi(v)-\Phi(u)\big]_g
+=\theta_L\osc(e)-\sum_{l<L}\Delta_l\big[(\bar C_le)_f-(\bar C_le)_g\big].
+\]
+Each bracket lies in $[-\osc(e),\osc(e)]$. When $\Gamma=\theta_L$ some $\Delta_l$ is negative, since otherwise
+$\Gamma=\theta_L-\theta_1<\theta_L$. For such $l$, $\bar C_l(f,f)>0$ (an average of positive continuous
+functions) gives $(\bar C_le)_f\ge\bar C_l(f,f)\max e+(1-\bar C_l(f,f))\min e>\min e$, while
+$(\bar C_le)_g\le\max e$; so $(\bar C_le)_f-(\bar C_le)_g>-\osc(e)$ and the term $-\Delta_l[\cdot]$ is
+strictly below $|\Delta_l|\osc(e)$. Hence the right side is strictly positive, $\Phi(u)-\Phi(v)$ is not a
+multiple of $\mathbf 1$, and $u,v$ cannot both be equilibria for the same $\bar F$. With two factors $R$ is
+then continuous and injective, hence strictly monotone; for an acyclic network Lemma~\ref{lem:tails} below
+shows that it runs from $+\infty$ to $0$.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+In a two-block network with downstream elasticity $\theta_D$ (household and block-1 producers) and upstream
+elasticity $\theta_U$, the equilibrium is unique for every supply vector whenever $\theta_D<2\theta_U$, and
+at most one equilibrium exists when $\theta_D=2\theta_U$. If all elasticities are equal, or all equal to one
+(Cobb--Douglas), $\Gamma=0$ and the equilibrium is unique for any markups.
+\end{corollary}
+
+The condition compares upward and downward elasticity changes alike. A block with lower elasticity than its
+upstream neighbour, and one with higher elasticity, both enter $\Gamma$. An upward jump is harmful when
+money paid to a factor tends to pass through upstream nodes that are more exposed to that factor
+($c_l\approx1$); a downward jump is harmful when it passes through nodes that are less exposed to it
+($c_l\approx-1$). Without markups paid money follows cost shares; with markups, a chain of marked
+producers can make paid money avoid the more exposed nodes and follow the less exposed ones.
+
+\subsection{Sharpness}
+
+The constructions below are acyclic. For acyclic networks we can bound the tails of $R$ directly.
+
+\begin{lemma}[Tails]\label{lem:tails}
+Let the network be acyclic with two factors and satisfy Assumption~\ref{ass:basic}. Then
+$R(r)\to0$ as $r\to\infty$ and $R(r)\to\infty$ as $r\to0$. In particular, every supply ratio has at least
+one equilibrium.
+\end{lemma}
+
+The proof (Appendix~\ref{app:proofs}) follows the exponents of prices and shares as $r\to\infty$: along a
+suitable path to labor, every step that lowers the price exponent costs at most the fraction
+$\beta=\max_i\max(1-\theta_i,0)<1$ of the fall in the exponent, so $\Lambda_L$ falls at most like
+$r^{-\beta}$ and $R\le Cr^{\beta-1}$.
+
+\begin{theorem}\label{thm:sharp}
+Let $\theta_1,\dots,\theta_L>0$ with $\Gamma>\theta_L$, and let $\bar\mu>1$. There is an acyclic ordered
+network with these block elasticities and two factors, satisfying Assumption~\ref{ass:basic}, with all gross
+markups in $[1,\bar\mu]$, such that equal factor supplies have at least three equilibria.
+\end{theorem}
+
+\begin{proof}
+\emph{Construction.} Fix $\delta\in(0,1)$ and $\tau\in(0,1)$, chosen below. For each factor $f\in\{K,L\}$
+build a \emph{spine} of goods $a_1^f,\dots,a_{L-1}^f$ with $a_l^f\in B_{l+1}$, markup one and elasticity
+$\theta_{l+1}$. The household (block 1, elasticity $\theta_1$) buys $a_1^K$ and $a_1^L$ with equal weights.
+Good $a_l^f$ has two inputs: with weight $\delta$ the next spine good $a_{l+1}^f$ (for $l=L-1$, the factor
+$f$ itself), and with weight $1-\delta$ a \emph{bypass}: a chain of one-input goods in block $l+1$, each with
+gross markup $\mu\in(1,\bar\mu]$ and productivity equal to its markup, whose length $m$ makes the
+cumulative retention $\mu^{-m}=\tau$, and which ends at the factor
+\[
+t_l^f=\begin{cases}f&\text{if }\Delta_l\ge0,\\ \text{the other factor}&\text{if }\Delta_l<0.\end{cases}
+\]
+One-input goods have cost share one whatever their elasticity. At unit wages all prices equal one, so
+Assumption~\ref{ass:basic} holds, and the network is symmetric under exchanging $K$ and $L$.
+
+\emph{Slope at unit wages.} At $r=1$, shares equal weights. The ordinary capital exposure of $a_l^f$ is
+$(1-\delta)\mathbf 1\{t_l^f=K\}+\delta X_{\rm next}$ with $X_{\rm next}\in[0,1]$, so it differs from
+$\mathbf 1\{t_l^f=K\}$ by at most $\delta$. The complete $f$-spine (household, $a_1^f,\dots,a_{L-1}^f$, $f$)
+carries paid mass $\delta^{L-1}/2$. Every other path to $f$ passes through a bypass, so its retention is at
+most $\tau$; as ordinary probabilities sum to at most one, these paths carry paid mass at most $\tau$.
+Under $Q_f$ they therefore have probability at most $2\tau/\delta^{L-1}$, and on the complete $f$-spine
+$a_l(\pi)=a_l^f$. So $\E_{Q_f}[X_{a_l}]$ is within $\delta+2\tau/\delta^{L-1}$ of $\mathbf 1\{t_l^f=K\}$. If
+$\Delta_l>0$, then $t_l^K=K$ and $t_l^L=L$, so $c_l\ge1-\varepsilon$ with
+$\varepsilon=2\delta+4\tau/\delta^{L-1}$; if $\Delta_l<0$, then $c_l\le-1+\varepsilon$. By
+Proposition~\ref{prop:identity},
+\[
+-\frac{d\log R}{d\log r}\Big|_{r=1}\le\theta_L-\Gamma+\Gamma\varepsilon .
+\]
+Choose $\delta<(\Gamma-\theta_L)/(8\Gamma)$ and then $m$ so large that $\tau=\mu^{-m}<\delta^L/2$. Then
+$4\tau/\delta^{L-1}<2\delta$, $\varepsilon<4\delta$, and the slope is below $-(\Gamma-\theta_L)/2<0$.
+
+\emph{Three equilibria.} By symmetry and homogeneity, $R(1/r)=1/R(r)$, so $R(1)=1$ and $r=1$ is an
+equilibrium for equal supplies. Since $\log R$ is increasing at $r=1$, $R>1$ just above $r=1$; by
+Lemma~\ref{lem:tails}, $R(r)\to0$ as $r\to\infty$, so $R=1$ at some $r>1$, and by symmetry at $1/r$.
+\end{proof}
+
+The individual markups in the construction can be as close to one as desired; what matters is the cumulative
+retention $\tau$ along the bypasses, which is small, against the retention one along the spines. The class
+of Theorem~\ref{thm:suff} has no bound on the length of marked chains, and Theorem~\ref{thm:sharp} uses this.
+Section~\ref{sec:leak} shows what a bound on cumulative markups buys.
+
+\begin{proposition}[More factors]\label{prop:factors}
+For every $n\ge2$, the conclusion of Theorem~\ref{thm:sharp} holds with $n$ factors.
+\end{proposition}
+
+\begin{proof}
+Add factors $3,\dots,n$ to the network of Theorem~\ref{thm:sharp}, and for each a one-input good $e_j$ in
+block 2 with markup one that uses only factor $j$; let the household buy $e_j$ with weight $\omega_j>0$ (all
+household weights rescaled to sum to one). Prices of spine and bypass goods depend only on $(w_K,w_L)$, and
+the household's expenditure shares of $a_1^K$ and $a_1^L$ have a ratio that depends only on their prices.
+Hence $\Lambda_K/\Lambda_L$, and so $R$, depends only on $r=w_K/w_L$ and is the function of the two-factor
+network. With $w_L=1$, the household's share of $e_j$ relative to that of $a_1^K$ is
+$(\omega_j/\omega_{a_1^K})(w_j/p_{a_1^K})^{1-\theta_1}$, so the relative physical demand for factor $j$ is
+$\Lambda_j/(w_j\Lambda_L)=b_j(r)\,w_j^{-\theta_1}$ with $b_j(r)>0$. For each equilibrium $r$ of the
+two-factor network and any $\bar F_j>0$, the equation $b_j(r)w_j^{-\theta_1}=\bar F_j/\bar F_L$ has exactly
+one solution $w_j$. So each of the three values of $r$ extends to an equilibrium.
+\end{proof}
+
+\section{Bounded dispersion of cumulative markups}\label{sec:leak}
+
+Let $[d_-,d_+]\subset(0,1]$ contain the retention $D(\pi)$ of every complete path with $P(\pi)>0$, and let
+$\chi=d_+/d_-\ge1$. In an acyclic network $\chi$ is the ratio of the largest to the smallest product of
+reciprocal markups along a supply path; a finite $\chi$ in a network with cycles requires that markups on
+cycles equal one. If every path has at most $k$ producers with markups above one and all markups are at most
+$\bar\mu$, then $\chi\le\bar\mu^k$. Define
+\[
+\kappa(\chi)=\Big(\frac{\sqrt\chi-1}{\sqrt\chi+1}\Big)^2\in[0,1).
+\]
+
+\begin{lemma}[An interface bound]\label{lem:moment}
+Let $\nu$ be a probability distribution on
+\[
+\mathcal A_\chi=\big\{(x,z)\in[0,1]^2:\ z(1-x)\le\chi\,x(1-z),\ x(1-z)\le\chi\,z(1-x)\big\},
+\]
+the pairs whose odds $z/(1-z)$ and $x/(1-x)$ differ by at most the factor $\chi$, and let
+$v=\E_\nu z\in(0,1)$. Then $\Cov_\nu(x,z)\ge-\kappa(\chi)\,v(1-v)$. Equality holds for the distribution with
+equal weights on $(\frac{s}{1+s},\frac1{1+s})$ and $(\frac1{1+s},\frac{s}{1+s})$, $s=\sqrt\chi$.
+\end{lemma}
+
+\begin{proof}
+For fixed $v$, minimize $\E_\nu[x(z-v)]=\Cov_\nu(x,z)$ subject to $\E_\nu z=v$. The pairs
+$(\E_\nu z,\E_\nu[x(z-v)])$ fill the convex hull $H$ of the compact set
+$\{(z,x(z-v)):(x,z)\in\mathcal A_\chi\}$. The lowest point of $H$ on the vertical line through $v$ lies on a supporting line of $H$,
+and $H$ meets that line in a segment whose points are convex combinations of at most two points of the set.
+So it suffices to bound distributions with two atoms $(x_1,z_1)$, $(x_2,z_2)$ with weights $\pi_1,\pi_2$. Then
+$\Cov=\pi_1\pi_2(x_1-x_2)(z_1-z_2)$, which is nonnegative unless the atoms are in opposite order; take
+$x_1>x_2$ and $z_1<z_2$. The definition of $\mathcal A_\chi$ forces $z=x$ when $x\in\{0,1\}$, so all four
+numbers lie in $(0,1)$. Write
+\[
+\Cov/[v(1-v)]=-(x_1-x_2)\,(q_L-q_K),\qquad q_K=\frac{\pi_1z_1}{v},\quad q_L=\frac{\pi_1(1-z_1)}{1-v},
+\]
+which follows from $q_K-q_L=\pi_1(z_1-v)/[v(1-v)]=\pi_1\pi_2(z_1-z_2)/[v(1-v)]$. The odds of $q_L$ and $q_K$
+have the ratio $O=\frac{z_2/(1-z_2)}{z_1/(1-z_1)}>1$. For two probabilities $b/(1+b)$ and $Ob/(1+Ob)$, the
+difference $(O-1)b/[(1+b)(1+Ob)]$ is largest at $b=O^{-1/2}$, where it equals
+$(\sqrt O-1)/(\sqrt O+1)=\tanh(\tfrac14\log O)$. So $q_L-q_K\le\tanh(\frac14\log O)$, and likewise
+$x_1-x_2\le\tanh(g/4)$ with $g=\log\frac{x_1/(1-x_1)}{x_2/(1-x_2)}>0$. Since the odds of $z_i$ are those of
+$x_i$ multiplied by factors in $[\chi^{-1},\chi]$, $\log O\le2\log\chi-g$, and $O>1$ requires $g<2\log\chi$.
+Hence, with $\ell=\log\chi$,
+\[
+\frac{-\Cov}{v(1-v)}\le\tanh\Big(\frac g4\Big)\tanh\Big(\frac{2\ell-g}4\Big)\le\tanh^2\Big(\frac\ell4\Big)
+=\kappa(\chi),
+\]
+where the last step holds because $\log\tanh$ is concave on $(0,\infty)$ (its derivative $2/\sinh(2y)$
+decreases), so the sum of the two logarithms is largest at $g=\ell$. For the stated two-point distribution,
+$v=\frac12$, $\Cov=-\frac14\big(\frac{s-1}{s+1}\big)^2$, and equality holds.
+\end{proof}
+
+\begin{theorem}\label{thm:leak}
+Consider ordered networks with two factors that satisfy Assumption~\ref{ass:basic} and whose path
+retentions lie in an interval with endpoint ratio $\chi$.
+\begin{enumerate}
+\item[(a)] At every $r$,
+$\displaystyle -\frac{d\log R}{d\log r}\ \ge\ \theta_L-\sum_{l<L}(\Delta_l)_+-\kappa(\chi)\sum_{l<L}(-\Delta_l)_+ .$
+\item[(b)] Two blocks, $\theta_D=\theta_1$ and $\theta_U=\theta_2$. If $\theta_D\le\theta_U$, or if
+$\theta_U>\kappa(\chi)(\theta_D-\theta_U)$, every such network has exactly one equilibrium for every supply
+ratio. If $\theta_U=\kappa(\chi)(\theta_D-\theta_U)$, every acyclic such network has exactly one equilibrium
+for every supply ratio.
+\item[(c)] If $\theta_U<\kappa(\chi)(\theta_D-\theta_U)$, then for every $\bar\mu>1$ there is an acyclic
+two-block network with path retentions in $[1/\chi,1]$ and gross markups in $[1,\bar\mu]$ that has three
+equilibria at equal supplies.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Fix an interface $l$ and let $Q=(\Lambda_KQ_K+\Lambda_LQ_L)/(\Lambda_K+\Lambda_L)$ be the paid law of all
+complete paths, and let $F_\pi$ be the terminal factor of path $\pi$. For a path, let $\sigma$ be its initial segment up to and
+including $a_l(\pi)$, let $x(\sigma)=X_{a_l}$ be the ordinary capital exposure there and
+$z(\sigma)=Q(F_\pi=K\mid\sigma)$. The ordinary walk is a Markov chain, so the ordinary probability of
+ending at capital after $\sigma$ is $x(\sigma)$, and
+\[
+\frac{z}{1-z}=\frac{x}{1-x}\cdot\frac{\E[D_{\rm suf}\mid\sigma,K]}{\E[D_{\rm suf}\mid\sigma,L]},
+\]
+where $D_{\rm suf}$ is the retention of the remainder of the path and the expectations are over the ordinary
+continuation. As $D(\sigma)D_{\rm suf}\in[d_-,d_+]$ for every complete path, the last ratio lies in
+$[\chi^{-1},\chi]$, so $(x,z)\in\mathcal A_\chi$ (if $a_l$ is a factor, $x=z\in\{0,1\}$). With
+$v=Q(F_\pi=K)=\E_Qz$,
+\[
+c_l=\frac{\E_Q[xz]}{v}-\frac{\E_Q[x(1-z)]}{1-v}=\frac{\Cov_Q(x,z)}{v(1-v)}\ \ge\ -\kappa(\chi)
+\]
+by Lemma~\ref{lem:moment}. Also $c_l\le1$. Insert these bounds in Proposition~\ref{prop:identity} according
+to the sign of $\Delta_l$.
+
+(b) If $\theta_D\le\theta_U$, (a) gives the bound $\theta_D>0$; otherwise it gives
+$\theta_U-\kappa(\theta_D-\theta_U)$. When this is positive, $\log R$ falls at a uniform positive rate in
+$\log r$, so $R$ runs from $+\infty$ to $0$ and is strictly decreasing. At equality, $R$ is nonincreasing.
+It is real analytic in $\log r$ (Lemma~\ref{lem:prices}, and $\Lambda$ is a rational function of the
+shares), and for an acyclic network it is not constant by Lemma~\ref{lem:tails}. If $R(r_1)=R(r_2)$ with
+$r_1<r_2$, $R$ would be constant on $[r_1,r_2]$ and hence everywhere; so $R$ is strictly decreasing, and
+Lemma~\ref{lem:tails} gives the limits.
+
+(c) Let $s=\sqrt\chi$. Block 2 contains goods $U_1,U_2$ with elasticity $\theta_U$ and markup one. $U_1$
+buys labor with weight $1/(1+s)$ and, with weight $s/(1+s)$, a chain of one-input goods with markups
+$\mu=\chi^{1/m}\le\bar\mu$ (productivity equal to markup) that ends at capital; $U_2$ is the mirror image,
+with the chain on labor. The household (elasticity $\theta_D$) buys $U_1$ and $U_2$ with equal weights. Path
+retentions are $1/\chi$ through a chain and one otherwise. At unit wages all prices are one, the ordinary
+capital exposures of $U_1$ and $U_2$ are $s/(1+s)$ and $1/(1+s)$, and the paid masses are
+\[
+U_1:\ \big(\tfrac{1}{2s(1+s)},\ \tfrac1{2(1+s)}\big),\qquad U_2:\ \big(\tfrac1{2(1+s)},\ \tfrac{1}{2s(1+s)}\big)
+\]
+to capital and labor, using $s^2=\chi$. So $Q_K(U_1)=1/(1+s)$, $Q_L(U_1)=s/(1+s)$, and
+\[
+c_1=\frac{2s}{(1+s)^2}-\frac{1+s^2}{(1+s)^2}=-\kappa(\chi).
+\]
+By Proposition~\ref{prop:identity}, $-d\log R/d\log r=\theta_U-\kappa(\chi)(\theta_D-\theta_U)<0$ at $r=1$. The
+network is symmetric, so $R(1/r)=1/R(r)$, and Lemma~\ref{lem:tails} gives two further equilibria as in the
+proof of Theorem~\ref{thm:sharp}.
+\end{proof}
+
+For $\theta_D>\theta_U$ and $\chi>1$, part (b) reads $\theta_D/\theta_U<1+1/\kappa(\chi)$ (with equality
+allowed for acyclic networks). As $\chi\to\infty$, $\kappa\to1$ and the threshold tends to
+$\theta_D\le2\theta_U$ of Corollary~\ref{cor:two}; as $\chi\to1$ it disappears. The
+cumulative premise is what matters: a cap on individual markups alone allows $\chi$ to be arbitrarily large.
+For example, with gross markups of at most $5/4$ and at most six marked producers on any path,
+$\chi\le(5/4)^6$, $\sqrt\chi=125/64$, $\kappa\le(61/189)^2$, and every two-block network with
+$\theta_D/\theta_U<1+(189/61)^2\approx10.6$ has a unique equilibrium. These numbers are illustrations; we
+do not know whether measured networks satisfy such bounds.
+
+With more than two blocks, part (a) does not settle the case $\chi=1$, since its bound
+\mbox{$\theta_L-\sum_l(\Delta_l)_+=\theta_1-\sum_l(-\Delta_l)_+$} can be negative. A direct argument does.
+
+\begin{proposition}[Equal cumulative markups]\label{prop:equal}
+Let an ordered network with two factors satisfy Assumption~\ref{ass:basic}, and let all complete paths with
+$P(\pi)>0$ have the same retention ($\chi=1$). Then $-d\log R/d\log r\ge\min_l\theta_l$ at every $r$, and every
+supply ratio has exactly one equilibrium, whatever the elasticities $\theta_1,\dots,\theta_L$.
+\end{proposition}
+
+\begin{proof}
+Let $D(\pi)=\bar d$ for all complete paths. Then $\Lambda_f=\bar d\,x_{0f}$, and the law $Q$ in the proof of
+Theorem~\ref{thm:leak}(a) is the law of the paths of the ordinary walk started at the household. In the
+odds formula of that proof the last ratio equals one, so $z=x$ and
+$c_l=\operatorname{Var}_Q(X_{a_l})/[v(1-v)]$, with $X=x_{\cdot K}$ and $v=x_{0K}$. Under the ordinary walk,
+$X_{a_l(\pi)}$ is the conditional probability of ending at capital given the path up to $a_l(\pi)$, and
+$a_1(\pi),a_2(\pi),\dots$ are successive positions on the path. So, with $a_0=0$ and $a_L=F_\pi$,
+the sequence $X_{a_0}=v,\,X_{a_1},\dots,X_{a_{L-1}},\,X_{a_L}=\mathbf 1\{F_\pi=K\}$ is a bounded martingale,
+and its variances do not decrease. Setting $c_0=0$ and $c_L=1$ (the variance of $\mathbf 1\{F_\pi=K\}$ is
+$v(1-v)$), we get $0=c_0\le c_1\le\dots\le c_L=1$. Summation by parts in Proposition~\ref{prop:identity} gives
+\[
+-\frac{d\log R}{d\log r}=\theta_L-\sum_{l<L}(\theta_{l+1}-\theta_l)c_l=\sum_{l=1}^{L}\theta_l\,(c_l-c_{l-1})
+\ \ge\ \min_l\theta_l .
+\]
+So $\log R$ falls at a uniform positive rate in $\log r$, and $R$ is strictly decreasing from $+\infty$ to $0$.
+\end{proof}
+
+\begin{remark}[One common markup]\label{rem:common}
+Equal markups at every producer do not give $\chi=1$. In the network of Theorem~\ref{thm:leak}(c), give
+$U_1$, $U_2$ and every good of the two chains the same gross markup $\mu>1$ (productivity equal to markup),
+with $m$ goods in each chain. Prices are unchanged, and the retentions of the complete paths are $1/\mu$
+without a chain and $\mu^{-(m+1)}$ through a chain. Multiplying all retentions by the common factor $\mu$
+changes neither the paid laws $Q_f$ nor $R$, so $R$ is that of the network of Theorem~\ref{thm:leak}(c) with
+$\chi=\mu^m$. Hence, if $\theta_D>2\theta_U$, then for $m$ large enough that
+$\theta_U<\kappa(\mu^m)(\theta_D-\theta_U)$ there are three equilibria at equal supplies, although every
+producer charges the same markup.
+\end{remark}
+
+\section{An example}\label{sec:example}
+
+Take a two-block network of the form used in the proof of Theorem~\ref{thm:leak}(c), with Cobb--Douglas
+upstream goods, $\theta_U=1$,
+$\theta_D=7/2$, capital cost share $9/10$ in $U_1$ (labor share $9/10$ in $U_2$), and a retention of $1/36$
+on the dominant factor of each upstream good (for instance, nineteen producers with markup $6/5$ and one
+with markup $36/(6/5)^{19}<6/5$). Then $p_{U_1}=r^{9/10}$, $p_{U_2}=r^{1/10}$, the household's shares are
+proportional to $p_{U_i}^{-5/2}$, and
+\[
+R(r)=\frac{1+4r^2}{r(4+r^2)} .
+\]
+At equal supplies the equilibria solve $(r-1)(r^2-3r+1)=0$: $r\in\{1,\ (3-\sqrt5)/2,\ (3+\sqrt5)/2\}$, about
+$0.382$, $1$ and $2.618$. The derivative of $R$ has numerator $-4r^4+13r^2-4$, which vanishes at
+$r=\big((13\mp\sqrt{105})/8\big)^{1/2}\approx0.587$ and $1.705$, where $R\approx0.9326$ and $1.0723$. Every
+supply ratio strictly between these two values has three equilibria, and every supply ratio outside the
+closed interval has one. At unit wages each factor receives $1/16$ of final spending:
+$\frac12\big(\frac1{10}+\frac{9/10}{36}\big)=\frac1{16}$; the other $7/8$ is markup income.
+
+Setting all markups (and productivities) to one leaves every price unchanged and gives
+\[
+R(r)=\frac{9+r^2}{r(1+9r^2)},
+\]
+whose derivative has numerator $-9r^4-242r^2-9<0$: the equilibrium is unique for every supply. The two
+economies have the same prices at every wage and differ only in who receives the money.
+Figure~\ref{fig:example} plots the two curves.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\linewidth,height=0.42\linewidth,xmode=log,log basis x=10,
+  xmin=0.2,xmax=5,ymin=0.5,ymax=1.6,ytick={0.6,0.8,1,1.2,1.4},xlabel={relative wage $r=w_K/w_L$},
+  ylabel={relative demand $R(r)$},legend pos=north east,legend cell align=left,
+  xtick={0.2,0.5,1,2,5},xticklabels={0.2,0.5,1,2,5},samples=200,domain=0.2:5]
+\addplot[thick] {(1+4*x^2)/(x*(4+x^2))};
+\addlegendentry{with markups}
+\addplot[thick,dashed] {(9+x^2)/(x*(1+9*x^2))};
+\addlegendentry{markups set to one}
+\addplot[thin,dotted] {1};
+\end{axis}
+\end{tikzpicture}
+\caption{Relative demand for capital in the example of Section~\ref{sec:example}. With markups the curve
+crosses the level of equal supplies (dotted) three times; with the same prices and no markups it crosses
+once.}\label{fig:example}
+\end{figure}
+
+For $\theta_D/\theta_U=7/2$, Theorem~\ref{thm:leak} excludes multiple equilibria whenever
+$\kappa(\chi)<2/5$, that is $\chi<\big((1+\sqrt{2/5})/(1-\sqrt{2/5})\big)^2\approx19.73$; the example has
+$\chi=36$. With markups of at most $6/5$, at least seventeen marked producers on some path are needed to
+exceed the bound, since $(6/5)^{16}\approx18.49$ and $(6/5)^{17}\approx22.19$. In this example, as in the
+construction of Theorem~\ref{thm:leak}(c), whose factors receive $1/\sqrt\chi$ of final spending at unit
+wages, multiplicity comes with a large share of markup income. The results of this paper do not bound the
+share of markup income needed for multiplicity in general.
+
+\section{Related literature}\label{sec:lit}
+
+Baqaee and Farhi \cite{bf19} study nonlinear propagation in efficient production networks with CES
+technologies, and Baqaee and Farhi \cite{bf20} characterize how markups and other wedges affect aggregate
+productivity and misallocation. They distinguish cost-based from revenue-based input--output matrices, the
+same distinction as between the ordinary and the paid walk in Proposition~\ref{prop:identity}. Their results describe responses around a given equilibrium; the question
+here is global, whether the equilibrium is unique. Bigio and La'O \cite{bl20} and Liu \cite{liu19} study
+wedges and policy in production networks, mostly with Cobb--Douglas technologies; with equal elasticities
+$\Gamma=0$, and Theorem~\ref{thm:suff} gives uniqueness for any markups and any network. Acemoglu and Azar
+\cite{aa20} let firms choose their suppliers and techniques and establish existence and uniqueness results for
+equilibrium prices; we take the set of links as given and study equilibrium wages and factor demands when
+markups separate costs from payments. Dhyne, Kikkawa, Kong, Mogstad and Tintelnot \cite{dkkmt} study networks
+formed with fixed costs of linking; they prove uniqueness when the feasible networks are acyclic and buyers
+initiate links, and give examples of multiplicity otherwise. The multiplicity here arises in a fixed network,
+acyclic or not, from markups combined with differences in elasticities.
+
+The classic conditions for uniqueness of competitive equilibrium rest on gross substitutes or on restrictions
+on income effects; see Arrow and Hahn \cite{ah71} and the survey of Mas-Colell \cite{mc91}. Toda and Walsh
+\cite{tw17} construct exchange economies with two agents and CES utilities that have multiple equilibria. In
+the present economy there is one household, so multiplicity does not come from income effects across agents:
+it comes from the transfer of income from factors to profits along supply chains, which depends on the path.
+Allen, Arkolakis and Li \cite{aal24} give sufficient and globally necessary conditions for uniqueness in a broad
+class of spatial models, and Kucheryavyy, Lyn and Rodr\'iguez-Clare \cite{klr23} give conditions for
+uniqueness in a multi-industry trade model with industry-level economies of scale. The condition of Allen,
+Arkolakis and Li bounds the absolute values of the elasticities of an equilibrium system; the
+production-network application in their online appendix concerns prices with a single factor and no markups. Our conditions are
+stated in terms of the ordering of elasticities and the dispersion of cumulative markups, and they hold for
+large elasticities (all $\theta_l$ equal and large, for instance) where bounds on absolute elasticities of
+the CES terms, which are $|1-\theta_l|$, exceed one. We have not found a reformulation of the present economy
+to which those general conditions apply and give our results, and a full comparison is left open.
+
+\section{Limits}\label{sec:limits}
+
+The results concern static equilibrium with fixed markups, fixed productivities and a fixed set of input
+links; markups do not respond to prices or market structure. The uniqueness results require the ordered
+block structure: a buyer may not purchase from a block downstream of its own, and all producers within a
+block share one elasticity. Networks outside this class are not covered, and we do not give a criterion for
+an arbitrary network; in particular, the usual nested specification in which every industry buys from every
+other through an inner nest with a different elasticity is not ordered (Remark~\ref{rem:nested}). The equality case $\Gamma=\theta_L$ is proved to give at most one equilibrium; existence
+at equality is proved only for acyclic networks with two factors. Theorem~\ref{thm:leak} is stated for two
+factors, and its sharp threshold for two blocks; for more blocks part (a) is a sufficient condition only.
+At the boundary $\theta_U=\kappa(\chi)(\theta_D-\theta_U)$ uniqueness is proved only for acyclic networks.
+Proposition~\ref{prop:equal} (equal cumulative markups) is also proved for two factors only.
+The sharpness results show that some network in the class has several equilibria; they do not say that a
+given network beyond the thresholds has several equilibria. The constructions are examples
+chosen to attain the bounds: they use long chains of marked producers and give markup income a large share
+of final spending. We have not measured elasticities, markups or the dispersion of cumulative markups in
+data, and we make no claim about whether actual economies are near the thresholds. Nothing is said about the
+stability of equilibria under any adjustment process.
+
+\section*{How this work was carried out}\label{sec:ai}
+\addcontentsline{toc}{section}{How this work was carried out}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems,
+Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance.
+The author chose the problem, directed the work at each stage, decided which results to pursue and set the
+standards of verification. Under that direction the AI systems were used to derive and check the proofs, to
+write the programs, to run the computations and to draft the text. The author has read the statements of the
+results and followed the overall structure of the proofs, but has not checked every argument line by line.
+The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the
+arguments separately and corrected them where needed. The author is responsible for the content and for any
+errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemmas~\ref{lem:prices}--\ref{lem:moment},
+Propositions~\ref{prop:identity}--\ref{prop:equal}, Remark~\ref{rem:common}, Corollary~\ref{cor:two} and
+Theorems~\ref{thm:suff}--\ref{thm:leak}. \emph{Also checked numerically:} the identity of
+Proposition~\ref{prop:identity} and the bound of Theorem~\ref{thm:suff} on random ordered networks with
+cycles and markups, with two and three factors; Lemma~\ref{lem:moment} and Theorem~\ref{thm:leak}(a) on
+random distributions and random acyclic networks; the constructions of Theorems~\ref{thm:sharp}
+and~\ref{thm:leak}(c) and Proposition~\ref{prop:factors} for specific elasticity sequences, including the
+location of the three equilibria. \emph{Exact computation:} the formulas, equilibria and turning points of
+Section~\ref{sec:example} (computer algebra). \emph{Computed:} the decimal values quoted in
+Sections~\ref{sec:leak} and~\ref{sec:example}. Numerical checks support the statements on the cases tried;
+the proofs are in the text.
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the uniqueness results hold for
+ordered networks with fixed markups; the sharpness results are existence statements about some networks in
+the class; nothing is measured.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at
+\url{https://github.com/tatashbar/markups-uniqueness-production-networks}. They use Python with mpmath and
+sympy; the file \texttt{code/README.md} gives the command, the run time and the statement supported by each
+program.\par}
+
+\appendix
+\section{Proofs of Lemmas~\ref{lem:prices} and~\ref{lem:tails}}\label{app:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:prices}]
+Write $T_w(p)_i=\mu_ic_i(p,w)$. $T$ is continuous, nondecreasing in $(p,w)$, strictly increasing in every
+active input price, and homogeneous of degree one jointly in $(p,w)$. Let $p^0$ solve $p^0=T_{w^0}(p^0)$.
+
+\emph{Existence.} Given $w$, let $a=\min_fw_f/w^0_f$ and $b=\max_fw_f/w^0_f$. Then
+$T_w(ap^0)\ge T_{aw^0}(ap^0)=ap^0$ and $T_w(bp^0)\le bp^0$. Starting from $ap^0$, the iterates
+$T_w^k(ap^0)$ increase and stay below $bp^0$, so they converge; by continuity the limit is a fixed point, and it
+is positive.
+
+\emph{Uniqueness.} Let $p\ne q$ be positive fixed points at $w$, and suppose $\lambda=\max_ip_i/q_i>1$ (else
+exchange them). Then $p\le\lambda q$ and $p_i=T_w(p)_i\le T_w(\lambda q)_i=\lambda T_{w/\lambda}(q)_i$. Let
+$S=\{i:p_i=\lambda q_i\}$. For $i\in S$, equality forces every active input $j$ of $i$ to satisfy
+$p_j=\lambda q_j$ (so $j\in S$) and forbids active factor inputs, since $T$ is strictly increasing in them
+and $w/\lambda<w$. So no chain of active inputs leads from $S$ to a factor, contradicting
+Assumption~\ref{ass:basic}(i).
+
+\emph{Spectral radius, smoothness and exposures.} $G$ is substochastic, and by Assumption~\ref{ass:basic}(i)
+every good reaches a factor along active inputs, which have positive shares at positive prices; so every row
+of $G^{|N|}$ sums to less than one and the spectral radius is below one. In log prices, the price equations
+are real analytic, with Jacobian $I-G$ with respect to $\log p$, which is invertible. The analytic implicit
+function theorem gives a real analytic solution locally, which by uniqueness is $p(w)$. Differentiating,
+$X=GX+S_Fe$, where $S_F$ is the matrix of factor shares, so $X=(I-G)^{-1}S_Fe$, whose entries are the
+absorption probabilities of the ordinary walk. Homogeneity follows from uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:tails}]
+Set $w_L=1$, $w_K=r\ge1$, and order the goods so that each comes after its inputs. A good that cannot reach
+labor uses only capital, directly or indirectly, and its price is proportional to $r$. By induction along the
+order, every price satisfies $p_i(r)\asymp r^{u_i}$ (bounded above and below by positive multiples of
+$r^{u_i}$ for $r\ge1$) with $u_i\in[0,1]$: with $u_K=1$, $u_L=0$, $u_i=\max_ju_j$ over active inputs if
+$\theta_i<1$, $u_i=\min_ju_j$ if $\theta_i>1$, and $u_i=\sum_j\omega_{ij}u_j$ if $\theta_i=1$. The same holds
+for the household's price index. The share $s_{ij}=\omega_{ij}(p_j/(A_ip_i/\mu_i))^{1-\theta_i}$ satisfies
+$s_{ij}\asymp r^{(1-\theta_i)(u_j-u_i)}$, and the exponent is never positive.
+
+Let $\beta=\max\{0,\max_i(1-\theta_i)\}<1$, the maximum including the household. We show by induction along
+the order that every node $i$ (good or household) that can reach labor has a path $\pi_i$ to labor with
+$\prod s\asymp r^{\phi_i}$ and $\phi_i\ge-\beta u_i$; for labor itself $\phi_L=0$. It suffices to find an
+active input $j$ that can reach labor with $(1-\theta_i)(u_j-u_i)\ge\beta(u_j-u_i)$, since then
+$\phi_i\ge(1-\theta_i)(u_j-u_i)-\beta u_j\ge-\beta u_i$. If $\theta_i<1$, every input has $u_j\le u_i$, and
+$1-\theta_i\le\beta$ gives the inequality for any input that reaches labor. If $\theta_i=1$, $u_i$ is an average
+of the input exponents, inputs that do not reach labor have exponent $1\ge u_i$, so some input $j$ that reaches
+labor has $u_j\le u_i$, and the inequality reads $0\ge\beta(u_j-u_i)$. If $\theta_i>1$ and $u_i<1$, the input
+attaining the minimum has $u_j=u_i<1$, so it reaches labor, and both sides vanish; if $u_i=1$, every input has
+exponent one and any input $j$ that reaches labor gives zero on both sides.
+
+Retentions are positive constants, so $\Lambda_L(r)\ge c\,r^{-\beta u_0}\ge c\,r^{-\beta}$ for a constant
+$c>0$ and $r\ge1$, while $\Lambda_K\le1$. Hence $R(r)\le c^{-1}r^{\beta-1}\to0$ as $r\to\infty$. The same
+argument with the roles of the factors exchanged shows that $\Lambda_L/(\rho\Lambda_K)\to0$ when $w_K=1$ and
+$w_L=\rho\to\infty$; by homogeneity this is $1/R(1/\rho)\to0$, so $R(r)\to\infty$ as $r\to0$. Since $R$ is continuous, every positive supply ratio is attained.
+\end{proof}
+
+\section{Numerical checks}\label{app:checks}
+
+The programs listed in the last section check the statements of the paper on examples. They use the
+library mpmath with 30 to 40 significant digits, and sympy for the exact formulas of
+Section~\ref{sec:example}. Table~\ref{tab:checks} summarizes what each check computes and its result; the
+saved outputs give every number.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
+\toprule
+Statement & What is computed & Result\\
+\midrule
+Proposition~\ref{prop:identity} & numerical slope of $\log R$ and the identity, on random ordered networks
+(2--4 blocks, cycles within blocks, markups in $[1,3]$), 595 evaluations & largest difference
+$2\times10^{-16}$; all $|c_l|\le1$\\
+Theorem~\ref{thm:suff}(a), two factors & slope minus $\theta_L-\Gamma$ when $\Gamma\le\theta_L$, 315
+evaluations & smallest value $2.5\times10^{-4}\ge0$\\
+Theorem~\ref{thm:suff}(a), three factors & $\osc(\Phi(u)-\Phi(v))/[(\theta_L-\Gamma)\osc(u-v)]$, 148 random
+pairs & smallest value $1.00014\ge1$\\
+Lemma~\ref{lem:moment} & $\Cov(x,z)/[\kappa\,v(1-v)]$ for 200{,}000 random laws with 2--5 atoms & smallest
+value $-0.9964\ge-1$\\
+Theorem~\ref{thm:leak}(a) & slope minus the bound on random acyclic networks with markups up to 4, 295
+evaluations & smallest value $5.5\times10^{-5}\ge0$\\
+Theorem~\ref{thm:leak}(c) & unit slope of the mirror network for five $(\theta_D,\theta_U,\chi)$; equilibria
+for $(3,\frac12,20)$ & equal to the formula; $r\approx0.0572,\,1,\,17.50$\\
+Theorem~\ref{thm:sharp} & spine networks for $\theta=(\frac14,\frac54,\frac14)$ and
+$(\frac32,\frac9{10},\frac32,\frac9{10})$, markups $\le6/5$ & unit slopes $-1.32$ and $-0.68$; three
+equilibria each\\
+Proposition~\ref{prop:factors} & third factor added to the mirror network & each of the three equilibria
+extends uniquely\\
+Section~\ref{sec:example} & $R$, its equilibria and turning points; network values against the formulas &
+exact; agreement to 25 digits\\
+\bottomrule
+\end{tabular}
+\caption{Numerical checks. Random networks are drawn with a fixed seed.}\label{tab:checks}
+\end{table}
+
+In the spine networks of Theorem~\ref{thm:sharp} the two outer equilibria lie far from $r=1$
+($r\approx7\times10^{-10}$ and $1.4\times10^9$ for the first sequence, $r\approx5.1\times10^{-4}$ and $1959$ for
+the second): the constructions are chosen to make the proof short, not to give equilibria at moderate wages.
+The example of Section~\ref{sec:example} has its three equilibria within a factor of three of each other.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{aa20} Acemoglu, D., and Azar, P. D. (2020).
+Endogenous production networks.
+\emph{Econometrica}, 88(1), 33--82.
+\href{https://doi.org/10.3982/ECTA15899}{doi:10.3982/ECTA15899}.
+
+\bibitem{aal24} Allen, T., Arkolakis, C., and Li, X. (2024).
+On the equilibrium properties of spatial models.
+\emph{American Economic Review: Insights}, 6(4), 472--489.
+\href{https://doi.org/10.1257/aeri.20230495}{doi:10.1257/aeri.20230495}.
+
+\bibitem{ah71} Arrow, K. J., and Hahn, F. H. (1971).
+\emph{General Competitive Analysis}. San Francisco: Holden-Day.
+
+\bibitem{bf19} Baqaee, D. R., and Farhi, E. (2019).
+The macroeconomic impact of microeconomic shocks: beyond Hulten's theorem.
+\emph{Econometrica}, 87(4), 1155--1203.
+\href{https://doi.org/10.3982/ECTA15202}{doi:10.3982/ECTA15202}.
+
+\bibitem{bf20} Baqaee, D. R., and Farhi, E. (2020).
+Productivity and misallocation in general equilibrium.
+\emph{Quarterly Journal of Economics}, 135(1), 105--163.
+\href{https://doi.org/10.1093/qje/qjz030}{doi:10.1093/qje/qjz030}.
+
+\bibitem{bl20} Bigio, S., and La'O, J. (2020).
+Distortions in production networks.
+\emph{Quarterly Journal of Economics}, 135(4), 2187--2253.
+\href{https://doi.org/10.1093/qje/qjaa018}{doi:10.1093/qje/qjaa018}.
+
+\bibitem{dkkmt} Dhyne, E., Kikkawa, A. K., Kong, X., Mogstad, M., and Tintelnot, F. (2023).
+Endogenous production networks with fixed costs.
+\emph{Journal of International Economics}, 145, 103841.
+\href{https://doi.org/10.1016/j.jinteco.2023.103841}{doi:10.1016/j.jinteco.2023.103841}.
+
+\bibitem{klr23} Kucheryavyy, K., Lyn, G., and Rodr\'iguez-Clare, A. (2023).
+Grounded by gravity: a well-behaved trade model with industry-level economies of scale.
+\emph{American Economic Journal: Macroeconomics}, 15(2), 372--412.
+\href{https://doi.org/10.1257/mac.20190156}{doi:10.1257/mac.20190156}.
+
+\bibitem{liu19} Liu, E. (2019).
+Industrial policies in production networks.
+\emph{Quarterly Journal of Economics}, 134(4), 1883--1948.
+\href{https://doi.org/10.1093/qje/qjz024}{doi:10.1093/qje/qjz024}.
+
+\bibitem{mc91} Mas-Colell, A. (1991).
+On the uniqueness of equilibrium once again.
+In W. A. Barnett, B. Cornet, C. d'Aspremont, J. Gabszewicz and A. Mas-Colell (eds.),
+\emph{Equilibrium Theory and Applications}, 275--296. Cambridge: Cambridge University Press.
+
+\bibitem{tw17} Toda, A. A., and Walsh, K. J. (2017).
+Edgeworth box economies with multiple equilibria.
+\emph{Economic Theory Bulletin}, 5(1), 65--80.
+\href{https://doi.org/10.1007/s40505-016-0102-3}{doi:10.1007/s40505-016-0102-3}.
+
+\end{thebibliography}
+
+\end{document}

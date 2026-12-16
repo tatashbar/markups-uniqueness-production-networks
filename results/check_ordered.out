@@ -1,0 +1,8 @@
+Two factors, random ordered networks with cycles inside blocks and markups in [1,3]
+  slope evaluations: 595 (of which 315 with Gamma <= theta_L)
+  largest |numerical slope - identity of Proposition 1|: 2.22e-16
+  largest |c_l|: 1.0 (must be <= 1)
+  smallest slope - (theta_L - Gamma) when Gamma <= theta_L: 0.0002547151735 (must be >= 0)
+Three factors, networks with Gamma < theta_L
+  random secant pairs: 148
+  smallest osc(Phi(x)-Phi(y)) / [(theta_L-Gamma) osc(x-y)]: 1.000136023 (must be >= 1)

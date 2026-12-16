@@ -1,0 +1,4 @@
+(1) Lemma 5: random laws with 2 to 5 atoms, chi in {1.5,2,4,9,36,100}, 200000 draws
+    smallest Cov(X,Z)/(v(1-v)) divided by kappa(chi): -0.99644946 (must be >= -1)
+(2) Theorem 3(a): random acyclic ordered networks, 2 or 3 blocks, markups up to 4
+    slope evaluations: 295; smallest slope minus bound: 5.46148e-5 (must be >= 0 up to rounding)
